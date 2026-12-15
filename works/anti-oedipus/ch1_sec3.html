@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3. 主體與享樂｜《反伊底帕斯》繁體中文閱讀網</title>
+    <!-- 載入 Google Fonts: Noto Serif TC (內文) 與 Noto Sans TC (介面與標題) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 主題色彩變數定義 */
+        :root, [data-theme="light"] {
+            --bg-main: #fdfdfc;
+            --bg-sidebar: #f5f5f3;
+            --bg-card: #ffffff;
+            --bg-hover: #eaeae6;
+            --text-primary: #1f2328;
+            --text-secondary: #57606a;
+            --text-muted: #8b949e;
+            --border-color: #e5e5e0;
+            --accent-color: #8c2f39;
+            --accent-soft: rgba(140, 47, 57, 0.08);
+            --progress-bg: #8c2f39;
+        }
+
+        [data-theme="sepia"] {
+            --bg-main: #f4ecd8;
+            --bg-sidebar: #ebe0c7;
+            --bg-card: #f9f3e3;
+            --bg-hover: #e2d5b7;
+            --text-primary: #3b2f2f;
+            --text-secondary: #685648;
+            --text-muted: #8c7a6b;
+            --border-color: #dccbb0;
+            --accent-color: #7a3e2d;
+            --accent-soft: rgba(122, 62, 45, 0.1);
+            --progress-bg: #7a3e2d;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #16181a;
+            --bg-sidebar: #1c1e21;
+            --bg-card: #202327;
+            --bg-hover: #2a2e33;
+            --text-primary: #e4e6eb;
+            --text-secondary: #a8b0ba;
+            --text-muted: #6e7781;
+            --border-color: #2e3338;
+            --accent-color: #d97762;
+            --accent-soft: rgba(217, 119, 98, 0.15);
+            --progress-bg: #d97762;
+        }
+
+        /* 基礎樣式套用 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .bg-sidebar { background-color: var(--bg-sidebar); }
+        .bg-card { background-color: var(--bg-card); }
+        .text-primary { color: var(--text-primary); }
+        .text-secondary { color: var(--text-secondary); }
+        .text-muted { color: var(--text-muted); }
+        .border-theme { border-color: var(--border-color); }
+        .text-accent { color: var(--accent-color); }
+        .bg-accent-soft { background-color: var(--accent-soft); }
+
+        .hover-bg:hover {
+            background-color: var(--bg-hover);
+        }
+
+        /* 閱讀內文字體大小控制 */
+        .reading-content {
+            font-family: 'Noto Serif TC', serif;
+            text-align: justify;
+            letter-spacing: 0.03em;
+        }
+
+        .font-size-normal .reading-content {
+            font-size: 1.125rem; /* 18px */
+            line-height: 2.05;
+        }
+
+        .font-size-large .reading-content {
+            font-size: 1.25rem; /* 20px */
+            line-height: 2.1;
+        }
+
+        .font-size-xlarge .reading-content {
+            font-size: 1.4rem; /* 22.4px */
+            line-height: 2.15;
+        }
+
+        .reading-content p {
+            margin-bottom: 1.75em;
+            text-indent: 2em;
+        }
+
+        /* 術語表展開／收合箭頭 */
+        .chevron-open {
+            transform: rotate(180deg);
+        }
+
+        /* 閱讀進度條 */
+        #reading-progress {
+            background-color: var(--progress-bg);
+            transition: width 0.1s ease-out;
+        }
+
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* 引文區塊 */
+        .reading-content blockquote {
+            margin: 1.8em 0;
+            padding: 1rem 1.25rem;
+            border-left: 3px solid var(--accent-color);
+            background-color: var(--bg-sidebar);
+            border-radius: 0 0.75rem 0.75rem 0;
+            color: var(--text-secondary);
+            font-size: 0.95em;
+        }
+        .reading-content blockquote p {
+            text-indent: 0;
+            margin-bottom: 0;
+        }
+
+    </style>
+</head>
+<body class="font-sans antialiased font-size-normal overflow-x-hidden" data-theme="light">
+
+    <!-- 頂部閱讀進度條 -->
+    <div class="fixed top-0 left-0 w-full h-1 z-50 bg-transparent pointer-events-none">
+        <div id="reading-progress" class="h-full w-0"></div>
+    </div>
+
+    <!-- 手機版側邊欄遮罩 -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden backdrop-blur-xs transition-opacity" onclick="toggleMobileSidebar(false)"></div>
+
+    <div class="flex min-h-screen">
+        <!-- 左側目錄側邊欄 -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-sidebar border-r border-theme flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+            <!-- 書名標頭 -->
+            <div class="p-6 border-b border-theme flex items-center justify-between">
+                <div>
+                    <a href="./" class="inline-block text-xs text-secondary hover:text-accent transition-colors mb-3">← 返回本書目錄</a>
+                    <p class="text-xs font-medium tracking-widest uppercase text-muted mb-1">L'Anti-Œdipe</p>
+                    <h1 class="text-xl font-bold tracking-wide text-primary">反伊底帕斯</h1>
+                    <p class="text-xs text-secondary mt-1">德勒茲 & 瓜塔里｜台灣繁中譯本</p>
+                </div>
+                <button class="lg:hidden p-2 rounded-lg hover-bg text-secondary" onclick="toggleMobileSidebar(false)" aria-label="關閉選單">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- 導覽目錄 -->
+            <nav class="flex-1 overflow-y-auto p-4 space-y-6">
+                <!-- 導讀與術語 -->
+                <div>
+                    <div class="px-3 mb-2 text-xs font-semibold tracking-wider uppercase text-muted">譯本導覽</div>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="#glossary" onclick="handleNavClick('glossary')" class="nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-primary hover-bg transition-colors">
+                                <svg class="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                                核心術語對照表
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 第一章 -->
+                <div>
+                    <div class="px-3 mb-2 text-xs font-semibold tracking-wider uppercase text-muted">第一章　慾望機器</div>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="ch1_sec1.html" class="nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-primary hover-bg transition-colors">
+                                <span>1. 慾望生產</span>
+                                <span class="text-[11px] px-1.5 py-0.5 rounded bg-card border border-theme text-secondary">完整</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="ch1_sec2.html" class="nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-primary hover-bg transition-colors">
+                                <span>2. 無器官身體</span>
+                                <span class="text-[11px] px-1.5 py-0.5 rounded bg-card border border-theme text-secondary">完整</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#ch1-sec3" onclick="handleNavClick('ch1-sec3')" class="nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium bg-accent-soft text-accent transition-colors">
+                                <span>3. 主體與享樂</span>
+                                <span class="text-[11px] px-1.5 py-0.5 rounded bg-card border border-theme text-secondary">完整</span>
+                            </a>
+                        </li>
+                        <li>
+                            <button onclick="showComingSoon('4. 唯物主義精神醫學 (La psychiatrie matérialiste)')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-secondary hover-bg transition-colors text-left">
+                                <span>4. 唯物主義精神醫學</span>
+                                <span class="text-[11px] text-muted">待補完</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="showComingSoon('5. 機器 (Les machines)')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-secondary hover-bg transition-colors text-left">
+                                <span>5. 機器</span>
+                                <span class="text-[11px] text-muted">待補完</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="showComingSoon('6. 整體與部分 (Le tout et les parties)')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-secondary hover-bg transition-colors text-left">
+                                <span>6. 整體與部分</span>
+                                <span class="text-[11px] text-muted">待補完</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- 側邊欄底部資訊 -->
+            <div class="p-4 border-t border-theme text-xs text-muted">
+                <p>資本主義與精神分裂（卷一）</p>
+                <p class="mt-0.5">GitHub Pages 靜態閱讀版</p>
+            </div>
+        </aside>
+
+        <!-- 右側主內容區 -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- 頂部工具列 -->
+            <header class="sticky top-0 z-20 bg-card/90 backdrop-blur-md border-b border-theme px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <!-- 手機版漢堡按鈕 -->
+                    <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg hover-bg text-primary" aria-label="開啟目錄">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <!-- 桌面版側邊欄收合按鈕 -->
+                    <button id="desktop-sidebar-btn" onclick="toggleDesktopSidebar()" class="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover-bg text-secondary text-sm transition-colors" title="收合/展開目錄">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
+                        <span>目錄</span>
+                    </button>
+                    <span class="text-sm font-medium text-secondary hidden sm:inline truncate">第一章：慾望機器 — 3. 主體與享樂</span>
+                </div>
+
+                <!-- 閱讀設定控制項（字體大小 & 主題切換） -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <!-- 字體大小切換 -->
+                    <div class="flex items-center bg-sidebar rounded-lg p-0.5 border border-theme" role="group" aria-label="字體大小">
+                        <button onclick="setFontSize('normal')" data-size="normal" class="font-btn px-2.5 py-1 text-xs rounded-md transition-colors text-secondary hover:text-primary">標準</button>
+                        <button onclick="setFontSize('large')" data-size="large" class="font-btn px-2.5 py-1 text-xs rounded-md transition-colors text-secondary hover:text-primary">偏大</button>
+                        <button onclick="setFontSize('xlarge')" data-size="xlarge" class="font-btn px-2.5 py-1 text-xs rounded-md transition-colors text-secondary hover:text-primary">特大</button>
+                    </div>
+
+                    <!-- 主題切換 -->
+                    <div class="flex items-center bg-sidebar rounded-lg p-0.5 border border-theme" role="group" aria-label="閱讀主題">
+                        <button onclick="setTheme('light')" data-theme-btn="light" class="theme-btn px-2.5 py-1 text-xs rounded-md transition-colors" title="日間白">白</button>
+                        <button onclick="setTheme('sepia')" data-theme-btn="sepia" class="theme-btn px-2.5 py-1 text-xs rounded-md transition-colors" title="護眼紙">紙</button>
+                        <button onclick="setTheme('dark')" data-theme-btn="dark" class="theme-btn px-2.5 py-1 text-xs rounded-md transition-colors" title="夜間暗">暗</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 文章主體容器 -->
+            <main class="flex-1 w-full max-w-3xl mx-auto px-5 sm:px-8 md:px-12 py-10 sm:py-14">
+
+                <!-- 核心術語對照表區塊 -->
+                <section id="glossary" class="mb-16 scroll-mt-20">
+                    <!-- 標題列：點一下可展開／收合術語表 -->
+                    <div onclick="toggleGlossary()" class="flex items-end justify-between gap-4 mb-6 pb-4 border-b border-theme cursor-pointer select-none">
+                        <div>
+                            <span class="text-xs font-semibold tracking-widest uppercase text-accent">Terminology</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-primary mt-1">核心術語與專名對照表</h2>
+                            <p class="text-sm text-secondary mt-1">本節新出現的術語，對齊法文原文、英文譯詞、簡中常見譯法與台灣繁中哲學／精神分析學界慣用詞彙。</p>
+                        </div>
+                        <button id="glossary-toggle" type="button" aria-expanded="true" aria-controls="glossary-panel" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sidebar border border-theme text-xs font-medium text-secondary hover-bg transition-colors shrink-0">
+                            <span id="glossary-toggle-label">收合</span>
+                            <svg id="glossary-chevron" class="w-4 h-4 transition-transform duration-200 chevron-open" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- 可收合的內容：搜尋框＋表格 -->
+                    <div id="glossary-panel">
+
+                    <!-- 即時搜尋框 -->
+                    <div class="relative mb-5">
+                        <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <input type="text" id="glossary-search" placeholder="搜尋法文、英文、繁中術語或譯註..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-card border border-theme text-sm text-primary placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-[var(--accent-color)]/30 transition-all">
+                    </div>
+
+                    <!-- 術語表格（響應式水平捲動） -->
+                    <div class="bg-card border border-theme rounded-xl overflow-hidden shadow-xs">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-sidebar border-b border-theme text-xs font-semibold text-secondary uppercase tracking-wider">
+                                        <th class="py-3 px-4 whitespace-nowrap">法文原文</th>
+                                        <th class="py-3 px-4 whitespace-nowrap">英文譯詞</th>
+                                        <th class="py-3 px-4 whitespace-nowrap">簡中常見譯法</th>
+                                        <th class="py-3 px-4 whitespace-nowrap text-accent">台灣繁中脈絡譯法</th>
+                                        <th class="py-3 px-4 min-w-[200px]">譯註說明</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="glossary-tbody" class="divide-y divide-[var(--border-color)]">
+                                    <!-- 由 JavaScript 動態渲染 -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="glossary-empty" class="hidden py-8 text-center text-sm text-muted">
+                            找不到符合關鍵字的術語。
+                        </div>
+                    </div>
+
+                    </div>
+                </section>
+
+                <!-- 第一章 第三節 正文區塊 -->
+                <article id="ch1-sec3" class="scroll-mt-20">
+                    <header class="mb-10 pb-6 border-b border-theme">
+                        <p class="text-xs font-semibold tracking-widest uppercase text-accent mb-2">Chapter I · Les machines désirantes</p>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-primary tracking-tight">第一章　慾望機器</h2>
+                        <h3 class="text-xl sm:text-2xl font-serif font-medium text-secondary mt-3">3. 主體與享樂（Le sujet et la jouissance）</h3>
+                    </header>
+
+                    <!-- 第三節正文 -->
+                    <div class="reading-content text-primary">
+                        <p>依據「過程」（processus）一詞的意義，登錄（enregistrement）反撲於（se rabat sur）生產之上，但登錄的生產本身卻是由生產的生產所生產的。同樣地，登錄之後緊接著消費（consommation），但消費的生產是在登錄的生產之中並透過它而被生產出來的。這是因為在登錄的表面上，可以辨識出某種屬於「主體」（sujet）層級的存在。然而，這是一個奇異的主體，沒有固定的同一性，在無器官身體上四處遊蕩，始終停留在慾望機器的邊緣，由它從產品中為自己擷取的份額來界定，四處收穫以「生成」（devenir）或「化身」（avatar）形式出現的獎賞，從它所消費的狀態中誕生，並隨著每一個新狀態而不斷重生。「是我，所以這也是我的……」正如馬克思所言，就連受苦也是一種自我享樂（jouissance de soi）。無疑地，一切慾望生產就其自身而言，直接就是消費與完成（consommation），因而是「感官快感」（volupté）。但對於主體而言情況尚未如此，因為主體唯有在登錄綜合所生產出的全新閃現（fulgurations）層次上才能建立起來。在史瑞伯法官的案例中，宇宙性快感的比率（taux de volupté cosmique）始終維持恆定，因為上帝必須在史瑞伯的身體裡找到它；但史瑞伯本人只體驗到這份快感中的剩餘份額，作為對他受苦的補償，或作為他「生成－女人」（devenir-femme）的獎賞。於是，力比多能量轉化為登錄的能量（<em>Numen</em>），再轉化為消費的能量（<em>Voluptas</em>）。正是這股剩餘能量，成為無意識第三種綜合的動力：結合綜合（synthèse conjonctive）「原來是……」（<em>c'est donc...</em>），亦即消費的生產。我們必須檢視這種綜合是如何形成的，或者說，主體是如何被生產出來的。</p>
+
+                        <p>我們的出發點是慾望機器與無器官身體之間的對立。出現在原初壓抑之偏執狂機器（machine paranoïaque）中的機器排斥作用，在奇蹟化機器（machine miraculante）中讓位給了吸引作用。然而，吸引與排斥之間的對立依然持續存在。看來，兩者之間真正的和解，唯有在一臺新機器的層次上才能實現——這臺機器以「被壓抑者的回歸」（retour du refoulé）之姿運作。我們在米歇爾·卡魯日（Michel Carrouges）所描述的著名機器中便能找到範例，亦即「單身機器」（machine célibataire）。讓我們回顧他所分析的例子：馬塞爾·杜象（Marcel Duchamp）的畫作《新娘甚至被她的單身漢剝光了衣服》（<em>La Mariée mise à nu par ses célibataires, même</em>）、卡夫卡《在流放地》（<em>La Colonie pénitentiaire</em>）裡的處決機器、雷蒙·魯塞爾（Raymond Roussel）的諸多機器、阿爾弗雷德·雅里（Alfred Jarry）的《超人》（<em>Le Surmâle</em>）、愛倫·坡（Edgar Allan Poe）筆下的某些機器、維里耶·德·利爾－亞當（Villiers de l'Isle-Adam）的《未來夏娃》（<em>L'Ève future</em>）……這臺機器的主要母題是什麼？首先，它見證了一臺更古老的偏執狂機器的存在，帶著它的酷刑、幽暗陰影與古老律法。然而，單身機器本身並非偏執狂機器。它的一切都截然不同：它的齒輪、滑車、剪刀、針頭、磁鐵與射線。即使當它施以酷刑或殺戮時，它所展現的也是某種嶄新而不同的東西——一股太陽般的力量（force solaire）。其次，儘管它具有奇蹟般的外觀（例如愛迪生為《未來夏娃》所提供的錄音登錄），它也不是一臺奇蹟化機器。單身機器實際上所生產的，是慾望機器與無器官身體之間的新結盟，藉此孕育出新人類或榮耀的有機體。這無異於說，主體是作為單純的「殘餘物」（résidu）在慾望機器旁被生產出來的，或者說，主體將自己與這第三臺生產機器、與它所帶來的殘餘和解混為一談：一種以驚嘆的「原來就是那個！」（<em>C'était donc ça !</em>）為形式的消費－完成之結合綜合——例如：「原來哈達莉（Hadaly）就是那個！」</p>
+
+                        <p>於是問題變成：單身機器究竟生產了什麼？透過它又生產出了什麼？答案似乎是：強度量（quantités intensives）。存在著一種對純粹狀態下強度量的精神分裂體驗，其劇烈程度幾乎令人難以承受——一種被體驗到極致的單身苦難與榮耀，宛如懸置於生死之間的吶喊，一種強烈的過渡感，一種剝除了一切形狀與形式的純粹赤裸強度狀態。人們常將這些描述為幻覺（hallucinations）與譫妄（délire）；但幻覺的基本現象（「我看見」、「我聽見」）與譫妄的基本現象（「我思考……」）都預設了在更深層次上的一種「我感受到」（<em>je sens</em>），正是它賦予了幻覺以客體、賦予了思想譫妄以內容——例如「我感受到自己正在變成女人」、「正在變成神」等等；這種感受本身既非譫妄亦非幻覺，卻會投射出幻覺或內化出譫妄。相對於真正原初的情感（émotion première），譫妄與幻覺都是次生的，因為原初情感在一開始只體驗強度、生成與過渡。這些純粹的強度從何而來？它們源自前述的兩種力量——排斥與吸引——以及這兩種力量的對立。絕不能以為強度本身彼此對立、並在某個中性狀態周圍達成平衡。相反地，相對於標誌著充盈之無器官身體的「零度強度」（intensité = 0），所有強度全都是正向的（positives）。它們會隨著彼此之間的複雜關係，以及作為決定因素的吸引與排斥相對強弱之變化，而經歷相對的升降。簡言之，吸引與排斥力量的對立，生產出一個開放的、全為正向的強度要素系列；它們絕非某個系統最終平衡的表現，而是由無數個主體穿梭其中的靜止而亞穩態（métastables）的狀態所構成。康德的理論認為強度量以不同程度填滿沒有任何空隙的物質，這套理論深刻地具有精神分裂特質。填滿無器官身體的——例如史瑞伯法官的「神經」（<em>nerfs</em>）——正是強度。無器官身體是一顆卵（<em>Le corps sans organes est un œuf</em>）：它佈滿了軸線與閾值、緯度與經度、測地線，並被標記著過渡與生成的梯度（gradients）所貫穿，這些梯度指示著沿著特定向量發展的主體目的地。這裡沒有任何東西是再現性的（représentatif）；一切都是生命與活生生的體驗：擁有乳房的真實體驗情感，並不「像」乳房，也不「再現」乳房，正如卵中某個預定區域並不「像」它將受刺激而在自身內部生產出來的器官。這裡只有強度帶、潛能、閾值與梯度。這是一種令人揪心、情感排山倒海的體驗，它將精神分裂者帶到盡可能貼近物質之處，貼近物質那熾熱、鮮活的核心：「……這種情感，位於心智尋找它的特定位置之外……人的整個靈魂流進這種情感之中，它讓心智意識到物質那令人極度不安的聲響，並穿過它白熱化的火焰。」（亞陶）</p>
+
+                        <p>單身機器如何可能既是這類強度的生產者，又是主體的生產者？讓我們回到無器官身體上的析取點（points de disjonction）：它們圍繞著慾望機器形成了匯聚的圓圈；隨後，主體——作為殘餘物在機器旁被生產出來，宛如附屬品或緊鄰機器的備用零件——穿過圓圈的所有度數，並從一個圓圈跨越到另一個圓圈。這個主體本身並不在中心（中心被機器佔據了），而是在邊緣（périphérie），沒有固定同一性，永遠去中心化，由它所穿越的狀態來界定。正如貝克特《無名者》（<em>L'Innommable</em>）所描繪的圓圈：「一連串不規則的迴圈，時而像華爾滋般急促短小，時而呈現拋物線般的寬廣弧度」，馬胡德（Mahood）在中心，蠕蟲（Worm）在邊緣；或者更確切地說，慾望機器在中心，主體在邊緣，永不停歇地從一個圓圈走向另一個圓圈，從一種狀態進入另一種狀態（墨菲、瓦特、梅西耶等）。總而言之，無器官身體上吸引與排斥的對立，在單身機器中生產出一系列從零開始的狀態；而主體從這系列的每一個狀態中誕生，又不斷從在特定時刻決定著他的下一個狀態中重生，消費並完成所有這些使他誕生與重生的狀態（相對於體驗它的主體而言，活生生的狀態居於優先地位）。</p>
+
+                        <p>皮耶·克羅索夫斯基（Pierre Klossowski）在他對尼采的詮釋中清楚地論證了這一點：作為物質情感的「情調」（<em>Stimmung</em>）之在場，構成了最高思想與最敏銳知覺的基礎。離心力並不會永遠逃離中心，而是再次逼近它，隨後又再度撤離：這正是劇烈震盪的本質，只要一個個體只尋找自己的中心、無法看見自己作為其中一部分的那個圓圈，這些震盪就會將他淹沒；因為這些震盪之所以淹沒他，正是因為每一次震盪都對應著另一個不同於他自以為是的那個個體——從無可定位的中心視角來看皆是如此。因此，同一性在本質上是偶然的，每一次震盪都必須經歷一連串的個體性，如此一來，這個或那個特定個體性的偶然性，便會使所有個體性都成為必然。主體沿著整個圓周展開自身，而圓周的中心早已被自我（ego）拋棄。位於中心的是慾望機器，亦即「永恆回歸」（<em>l'Éternel Retour</em>）的單身機器。作為機器的殘餘主體，尼采主體從這臺機器所產出的一切事物中收穫了一種狂喜的獎賞（<em>Voluptas</em>）——而讀者原本以為那不過是尼采零碎的著作罷了。「重點在於，尼采自我剛剛從一種情調轉移到另一種情調，而正是在新的情調之中，他接納了其他情調作為自己存在的必要條件……這並非如一般人所認為的，是與歷史人物產生認同，而是將歷史的名字作為強度的標誌。」根本不存在一個原本是語文學教授的「尼采自我」，突然發瘋並自以為認同於各種古怪人物；相反地，存在著穿越一系列狀態的尼采主體，他將這些狀態與歷史的名字等同起來：「歷史上所有的名字都是我……」（<em>tous les noms de l'histoire, c'est moi</em>）。主體消費並完成它所穿越的每一個狀態，並從每一個狀態中重新誕生，不斷從中湧現為由部分構成的部分，而每一個部分都在瞬間完全填滿了無器官身體。</p>
+
+                        <p>因此，問題絕不在於去認同各種歷史人物，而在於將歷史的名字與無器官身體上的強度區域等同起來；而每一次，尼采主體都驚嘆道：「那就是我！原來就是我！」從未有人像精神分裂者那樣深切地涉入歷史，或以這樣的方式對待歷史。問題在於一種截然不同的運作：將種族、文化與神祇等同於無器官身體上的強度場域，測量它們與零度強度的距離，並朝著不同方向穿越它們。他一口氣消費了全部的普遍歷史（histoire universelle）。我們起初將他定義為「自然人」（<em>Homo natura</em>），瞧，他如今卻展現為「歷史人」（<em>Homo historia</em>）。從前者通往後者的漫長道路，從荷爾德林（Hölderlin）延伸至尼采，而且步伐越來越快（參見亞陶的《赫利奧加巴盧斯》[<em>Héliogabale</em>] 與《塔拉烏馬拉人》[<em>Les Tarahumaras</em>]）。</p>
+                    </div>
+
+                    <!-- 上一節／下一節 -->
+                    <div class="mt-12 pt-8 border-t border-theme flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <a href="ch1_sec2.html" class="text-sm text-secondary hover:text-accent transition-colors">← 上一節：2. 無器官身體</a>
+                        <button onclick="showComingSoon('4. 唯物主義精神醫學 (La psychiatrie matérialiste)')" class="px-5 py-2.5 rounded-xl bg-sidebar border border-theme text-sm font-medium text-primary hover-bg transition-colors">
+                            下一節：4. 唯物主義精神醫學（待補完） →
+                        </button>
+                    </div>
+                </article>
+            </main>
+
+            <!-- 頁尾與實用工具 -->
+            <footer class="border-t border-theme bg-sidebar/50 mt-12">
+                <div class="max-w-3xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-secondary">
+                    <div>
+                        <p class="font-medium text-primary">《反伊底帕斯》（L'Anti-Œdipe）繁體中文個人閱讀網</p>
+                        <p class="mt-1 text-muted">單一靜態 HTML 檔案，支援離線閱讀與 GitHub Pages 直接部署。</p>
+                    </div>
+                    <button onclick="copyFullHtml()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-card border border-theme text-primary font-medium hover-bg transition-colors cursor-pointer shrink-0">
+                        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        一鍵複製完整 HTML 原始碼
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- 自訂提示訊息 Toast（取代 alert） -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 max-w-sm bg-card border border-theme shadow-lg rounded-xl px-4 py-3 text-sm text-primary flex items-start gap-3 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="w-2 h-2 rounded-full bg-[var(--accent-color)] mt-1.5 shrink-0"></div>
+        <div id="toast-message" class="leading-relaxed"></div>
+    </div>
+
+    <script>
+        // 1. 核心術語與專名對照表資料
+        const glossaryData = [
+            { fr: "jouissance", en: "enjoyment", zhCN: "享乐／快感", zhTW: "享樂／快感", note: "法文 <em>jouissance</em> 兼具精神分析的「享樂」（逾越快感原則的痛快）與「享有／受用」，本節標題譯為「享樂」。" },
+            { fr: "synthèse conjonctive", en: "conjunctive synthesis", zhCN: "合取综合", zhTW: "結合綜合（合取綜合）", note: "無意識的第三種綜合，公式為「原來是……」（<em>c'est donc...</em>），對應「消費的生產」。" },
+            { fr: "machine célibataire", en: "celibate machine", zhCN: "单身汉机器", zhTW: "單身機器（單身漢機器）", note: "借自米歇爾·卡魯日（Michel Carrouges）分析杜象、卡夫卡等人的概念，促成慾望機器與無器官身體的新結盟。" },
+            { fr: "Voluptas", en: "Voluptas", zhCN: "享乐（快感）", zhTW: "快感／感官極樂（<em>Voluptas</em>）", note: "第三種綜合的剩餘能量，與第一種綜合的力比多（Libido）、第二種綜合的神聖能量（Numen）並列。" },
+            { fr: "quantités intensives", en: "intensive quantities", zhCN: "强度量", zhTW: "強度量", note: "借自康德哲學，指相對於零度強度的正向強度狀態，充滿無器官身體。" },
+            { fr: "Stimmung", en: "Stimmung (mood)", zhCN: "心境／情调", zhTW: "情調／心境（<em>Stimmung</em>）", note: "德文詞，克羅索夫斯基（Klossowski）詮釋尼采時用來指涉作為「物質情感」的強度狀態。" },
+            { fr: "l'Éternel Retour", en: "the Eternal Return", zhCN: "永恒回归", zhTW: "永恆回歸", note: "尼采哲學核心概念，德勒茲將其視為位於圓周中心的單身機器。" },
+            { fr: "Homo historia", en: "Homo historia", zhCN: "历史人", zhTW: "歷史人（<em>Homo historia</em>）", note: "與第一節的「自然人」（<em>Homo natura</em>）呼應，指精神分裂者將普遍歷史作為強度場域來消費。" },
+            { fr: "Marcel Duchamp", en: "Marcel Duchamp", zhCN: "马塞尔·杜尚", zhTW: "馬塞爾·杜象", note: "台灣藝術史與哲學界通譯「杜象」。" },
+            { fr: "Pierre Klossowski", en: "Pierre Klossowski", zhCN: "皮埃尔·克罗索夫斯基", zhTW: "皮耶·克羅索夫斯基", note: "法國哲學家與作家，著有《尼采與惡性循環》。" }
+        ];
+
+        // 渲染術語表
+        function renderGlossary(filterText = '') {
+            const tbody = document.getElementById('glossary-tbody');
+            const emptyState = document.getElementById('glossary-empty');
+            const query = filterText.trim().toLowerCase();
+
+            const filtered = glossaryData.filter(item =>
+                item.fr.toLowerCase().includes(query) ||
+                item.en.toLowerCase().includes(query) ||
+                item.zhCN.toLowerCase().includes(query) ||
+                item.zhTW.toLowerCase().includes(query) ||
+                item.note.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tbody.innerHTML = filtered.map(item => `
+                <tr class="hover-bg transition-colors">
+                    <td class="py-3 px-4 font-serif italic text-primary whitespace-nowrap">${item.fr}</td>
+                    <td class="py-3 px-4 text-secondary whitespace-nowrap">${item.en}</td>
+                    <td class="py-3 px-4 text-muted whitespace-nowrap">${item.zhCN}</td>
+                    <td class="py-3 px-4 font-semibold text-accent whitespace-nowrap">${item.zhTW}</td>
+                    <td class="py-3 px-4 text-secondary leading-relaxed">${item.note}</td>
+                </tr>
+            `).join('');
+        }
+
+        // 綁定術語即時搜尋
+        document.getElementById('glossary-search').addEventListener('input', (e) => {
+            renderGlossary(e.target.value);
+        });
+
+        // 術語表展開／收合
+        let glossaryOpen = true;
+        function setGlossaryOpen(open) {
+            glossaryOpen = open;
+            document.getElementById('glossary-panel').classList.toggle('hidden', !open);
+            document.getElementById('glossary-chevron').classList.toggle('chevron-open', open);
+            document.getElementById('glossary-toggle').setAttribute('aria-expanded', String(open));
+            document.getElementById('glossary-toggle-label').textContent = open ? '收合' : '展開';
+        }
+        function toggleGlossary() {
+            setGlossaryOpen(!glossaryOpen);
+        }
+        // 從側邊欄或頁尾連到術語表時，自動展開
+        document.querySelectorAll('a[href="#glossary"]').forEach(link => {
+            link.addEventListener('click', () => setGlossaryOpen(true));
+        });
+
+        // 2. 主題切換與 localStorage 記憶
+        function setTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+            try {
+                localStorage.setItem('anti_oedipus_theme', theme);
+            } catch (e) {}
+
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-theme-btn') === theme;
+                btn.className = isActive
+                    ? 'theme-btn px-2.5 py-1 text-xs rounded-md transition-colors bg-card text-accent font-semibold shadow-xs'
+                    : 'theme-btn px-2.5 py-1 text-xs rounded-md transition-colors text-secondary hover:text-primary';
+            });
+        }
+
+        // 3. 字體大小切換與 localStorage 記憶
+        function setFontSize(size) {
+            document.body.classList.remove('font-size-normal', 'font-size-large', 'font-size-xlarge');
+            document.body.classList.add(`font-size-${size}`);
+            try {
+                localStorage.setItem('anti_oedipus_fontsize', size);
+            } catch (e) {}
+
+            document.querySelectorAll('.font-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-size') === size;
+                btn.className = isActive
+                    ? 'font-btn px-2.5 py-1 text-xs rounded-md transition-colors bg-card text-accent font-semibold shadow-xs'
+                    : 'font-btn px-2.5 py-1 text-xs rounded-md transition-colors text-secondary hover:text-primary';
+            });
+        }
+
+        // 4. 側邊欄控制（手機版 & 桌面版）
+        function toggleMobileSidebar(show) {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            if (show) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        let desktopSidebarOpen = true;
+        function toggleDesktopSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            desktopSidebarOpen = !desktopSidebarOpen;
+            if (desktopSidebarOpen) {
+                sidebar.classList.remove('lg:hidden');
+            } else {
+                sidebar.classList.add('lg:hidden');
+            }
+        }
+
+        function handleNavClick(targetId) {
+            // 手機版點擊連結後自動關閉側邊欄
+            if (window.innerWidth < 1024) {
+                toggleMobileSidebar(false);
+            }
+        }
+
+        // 5. 自訂 Toast 提示（取代 alert）
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+
+        function showComingSoon(sectionName) {
+            showToast(`「${sectionName}」尚未收錄。`);
+        }
+
+        // 6. 頂部閱讀進度條
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('reading-progress').style.width = `${progress}%`;
+        }, { passive: true });
+
+        // 7. 一鍵複製完整 HTML 原始碼（使用 execCommand 相容 iframe 與各瀏覽器）
+        function copyFullHtml() {
+            try {
+                const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const textarea = document.createElement('textarea');
+                textarea.value = fullHtml;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                const success = document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                if (success) {
+                    showToast('已複製完整 HTML 原始碼！');
+                } else {
+                    showToast('複製失敗，請改用右鍵「檢視網頁原始碼」手動複製。');
+                }
+            } catch (err) {
+                showToast('複製過程發生錯誤，請直接從編輯器下載或複製檔案。');
+            }
+        }
+
+        // 初始化載入記憶的設定
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGlossary();
+            let savedTheme = 'light';
+            let savedSize = 'normal';
+            try {
+                savedTheme = localStorage.getItem('anti_oedipus_theme') || 'light';
+                savedSize = localStorage.getItem('anti_oedipus_fontsize') || 'normal';
+            } catch (e) {}
+            setTheme(savedTheme);
+            setFontSize(savedSize);
+        });
+    </script>
+</body>
+</html>
