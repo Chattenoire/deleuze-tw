@@ -13,7 +13,9 @@ deleuze-tw/
 ├── works/                      著作：每本書一個資料夾
 │   └── anti-oedipus/           《反伊底帕斯》
 │       ├── index.html          這本書的目錄頁
-│       └── ch1_sec1.html       第一章 第 1 節（完整獨立的閱讀頁）
+│       ├── toc.js              各節頁面左側的目錄（所有節共用，各章可收合）
+│       ├── ch1_sec1.html       第一章 第 1 節
+│       └── ch1_sec2.html …     其餘各節
 ├── .nojekyll                   告訴 GitHub Pages 直接照原樣發布，不經 Jekyll 處理
 └── README.md
 ```
@@ -34,8 +36,10 @@ deleuze-tw/
 
 ## 新增一節
 
-1. 複製一份既有的節（例如 `ch1_sec2.html`）當範本，改掉正文、標題、側邊欄的目前位置，以及 `glossaryData` 裡的術語（每節只放本節新出現的術語）。版面、可收合的術語表和主題設定就會和其他節一致。存成新檔名（例如 `ch1_sec3.html`），上傳到那本書的資料夾 `works/anti-oedipus/`。
-2. 打開同資料夾的 `index.html`，把該節從「待補完」的 `<span class="toc-item">` 改成連結 `<a class="toc-item" href="ch1_sec2.html">`（檔案裡有註解示範）。
+1. 複製一份既有的節（例如 `ch1_sec4.html`）當範本，改掉標題、正文、上一節／下一節，以及 `glossaryData` 裡的術語（每節只放本節新出現的術語）。版面、可收合的術語表和主題設定就會和其他節一致。存成新檔名（例如 `ch1_sec5.html`），上傳到那本書的資料夾 `works/anti-oedipus/`。
+2. 打開同資料夾的 `toc.js`，在那一節加上 `file: 'ch1_sec5.html'`。所有頁面的左側目錄會一起更新；新的一章也是在這裡加。
+3. 打開同資料夾的 `index.html`，把該節從「待補完」的 `<span class="toc-item">` 改成連結 `<a class="toc-item" href="ch1_sec5.html">`（檔案裡有註解示範）。
+4. 把上一節底部的「下一節」按鈕改成連到新的一節。
 
 ## 新增一本書
 
