@@ -1,0 +1,213 @@
+/* 首頁與各書目錄頁共用的樣式。
+   色彩變數與閱讀頁（works/.../chX_secY.html）一致，三種主題會自動跟著閱讀頁的設定。 */
+
+:root, [data-theme="light"] {
+    --bg-main: #fdfdfc;
+    --bg-card: #ffffff;
+    --bg-hover: #eaeae6;
+    --text-primary: #1f2328;
+    --text-secondary: #57606a;
+    --text-muted: #8b949e;
+    --border-color: #e5e5e0;
+    --accent-color: #8c2f39;
+    --accent-soft: rgba(140, 47, 57, 0.08);
+}
+
+[data-theme="sepia"] {
+    --bg-main: #f4ecd8;
+    --bg-card: #f9f3e3;
+    --bg-hover: #e2d5b7;
+    --text-primary: #3b2f2f;
+    --text-secondary: #685648;
+    --text-muted: #8c7a6b;
+    --border-color: #dccbb0;
+    --accent-color: #7a3e2d;
+    --accent-soft: rgba(122, 62, 45, 0.1);
+}
+
+[data-theme="dark"] {
+    --bg-main: #16181a;
+    --bg-card: #202327;
+    --bg-hover: #2a2e33;
+    --text-primary: #e4e6eb;
+    --text-secondary: #a8b0ba;
+    --text-muted: #6e7781;
+    --border-color: #2e3338;
+    --accent-color: #d97762;
+    --accent-soft: rgba(217, 119, 98, 0.15);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-family: "Noto Sans TC", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 5rem;
+}
+
+/* 頁首 */
+.eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+}
+
+.page-title {
+    margin: 0;
+    font-family: "Noto Serif TC", serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+}
+
+.page-lead {
+    margin: 0.75rem 0 0;
+    color: var(--text-secondary);
+}
+
+.breadcrumb {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+.breadcrumb:hover { color: var(--accent-color); }
+
+/* 區塊標題 */
+.section-title {
+    margin: 3.5rem 0 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+}
+
+/* 首頁：著作卡片 */
+.work-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.work-card {
+    display: block;
+    padding: 1.4rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.9rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.work-card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.work-original {
+    margin: 0;
+    font-family: "Noto Serif TC", serif;
+    font-style: italic;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.work-title {
+    margin: 0.15rem 0 0;
+    font-family: "Noto Serif TC", serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.work-meta {
+    margin: 0.4rem 0 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.work-progress {
+    display: inline-block;
+    margin-top: 0.9rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 0.4rem;
+    background: var(--accent-soft);
+    color: var(--accent-color);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* 書目錄頁：章節列表 */
+.toc {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.toc li + li { margin-top: 0.25rem; }
+
+.toc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.6rem;
+}
+
+a.toc-item:hover { background: var(--bg-hover); }
+a.toc-item .toc-name { font-weight: 500; }
+
+/* 尚未收錄的章節 */
+span.toc-item { color: var(--text-muted); }
+
+.toc-original {
+    margin-left: 0.5rem;
+    font-family: "Noto Serif TC", serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.tag {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+.tag-done {
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.3rem;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+}
+
+.site-footer {
+    margin-top: 5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+    .page { padding-top: 2.5rem; }
+    .page-title { font-size: 1.8rem; }
+    .toc-original { display: none; }
+}
