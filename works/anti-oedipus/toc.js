@@ -13,8 +13,8 @@
                 { title: '2. 無器官身體', fr: 'Le corps sans organes', file: 'ch1_sec2.html' },
                 { title: '3. 主體與享樂', fr: 'Le sujet et la jouissance', file: 'ch1_sec3.html' },
                 { title: '4. 唯物主義精神醫學', fr: 'La psychiatrie matérialiste', file: 'ch1_sec4.html' },
-                { title: '5. 機器', fr: 'Les machines' },
-                { title: '6. 整體與部分', fr: 'Le tout et les parties' }
+                { title: '5. 機器', fr: 'Les machines', file: 'ch1_sec5.html' },
+                { title: '6. 整體與部分', fr: 'Le tout et les parties', file: 'ch1_sec6.html' }
             ]
         }
     ];
