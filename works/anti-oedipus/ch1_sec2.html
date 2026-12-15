@@ -154,10 +154,6 @@
             margin-bottom: 0;
         }
 
-        /* 本節術語表收合箭頭 */
-        .chevron-open {
-            transform: rotate(180deg);
-        }
     </style>
 </head>
 <body class="font-sans antialiased font-size-normal overflow-x-hidden" data-theme="light">
@@ -193,7 +189,7 @@
                     <div class="px-3 mb-2 text-xs font-semibold tracking-wider uppercase text-muted">譯本導覽</div>
                     <ul class="space-y-1">
                         <li>
-                            <a href="ch1_sec1.html#glossary" class="nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-primary hover-bg transition-colors">
+                            <a href="#glossary" onclick="handleNavClick('glossary')" class="nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-primary hover-bg transition-colors">
                                 <svg class="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                                 核心術語對照表
                             </a>
@@ -290,6 +286,46 @@
             <!-- 文章主體容器 -->
             <main class="flex-1 w-full max-w-3xl mx-auto px-5 sm:px-8 md:px-12 py-10 sm:py-14">
 
+                <!-- 核心術語對照表區塊 -->
+                <section id="glossary" class="mb-16 scroll-mt-20">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-theme">
+                        <div>
+                            <span class="text-xs font-semibold tracking-widest uppercase text-accent">Terminology</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-primary mt-1">核心術語與專名對照表</h2>
+                            <p class="text-sm text-secondary mt-1">本節新出現的術語，對齊法文原文、英文譯詞、簡中常見譯法與台灣繁中哲學／精神分析學界慣用詞彙。</p>
+                        </div>
+                    </div>
+
+                    <!-- 即時搜尋框 -->
+                    <div class="relative mb-5">
+                        <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <input type="text" id="glossary-search" placeholder="搜尋法文、英文、繁中術語或譯註..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-card border border-theme text-sm text-primary placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-[var(--accent-color)]/30 transition-all">
+                    </div>
+
+                    <!-- 術語表格（響應式水平捲動） -->
+                    <div class="bg-card border border-theme rounded-xl overflow-hidden shadow-xs">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-sidebar border-b border-theme text-xs font-semibold text-secondary uppercase tracking-wider">
+                                        <th class="py-3 px-4 whitespace-nowrap">法文原文</th>
+                                        <th class="py-3 px-4 whitespace-nowrap">英文譯詞</th>
+                                        <th class="py-3 px-4 whitespace-nowrap">簡中常見譯法</th>
+                                        <th class="py-3 px-4 whitespace-nowrap text-accent">台灣繁中脈絡譯法</th>
+                                        <th class="py-3 px-4 min-w-[200px]">譯註說明</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="glossary-tbody" class="divide-y divide-[var(--border-color)]">
+                                    <!-- 由 JavaScript 動態渲染 -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="glossary-empty" class="hidden py-8 text-center text-sm text-muted">
+                            找不到符合關鍵字的術語。
+                        </div>
+                    </div>
+                </section>
+
                 <!-- 第一章 第二節 正文區塊 -->
                 <article id="ch1-sec2" class="scroll-mt-20">
                     <header class="mb-10 pb-6 border-b border-theme">
@@ -297,70 +333,6 @@
                         <h2 class="text-3xl sm:text-4xl font-bold text-primary tracking-tight">第一章　慾望機器</h2>
                         <h3 class="text-xl sm:text-2xl font-serif font-medium text-secondary mt-3">2. 無器官身體（Le corps sans organes）</h3>
                     </header>
-
-                    <!-- 可收合的本節核心術語表 -->
-                    <section class="mb-12 bg-card border border-theme rounded-xl overflow-hidden shadow-xs">
-                        <button id="glossary-toggle" onclick="toggleGlossary()" class="w-full px-5 py-4 flex items-center justify-between text-left hover-bg transition-colors cursor-pointer" aria-expanded="true" aria-controls="glossary-panel">
-                            <div class="flex items-center gap-2.5">
-                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-accent-soft text-accent text-xs font-bold">詞</span>
-                                <div>
-                                    <h4 class="text-base font-bold text-primary">本節核心術語表</h4>
-                                    <p class="text-xs text-muted">收錄 6 個本節術語（點擊可展開／收合）</p>
-                                </div>
-                            </div>
-                            <svg id="glossary-chevron" class="w-5 h-5 text-secondary transition-transform duration-200 chevron-open shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                        </button>
-                        <div id="glossary-panel" class="border-t border-theme divide-y divide-[var(--border-color)]">
-                            <div class="p-4 sm:px-5 hover-bg transition-colors">
-                                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                                    <span class="font-bold text-accent text-sm sm:text-base">無器官身體</span>
-                                    <span class="text-xs font-serif italic text-muted">corps sans organes / body without organs</span>
-                                </div>
-                                <p class="text-sm text-secondary mt-1 leading-relaxed">無生產的、不育的、平滑的表面，作為反生產與登錄的場域。</p>
-                            </div>
-
-                            <div class="p-4 sm:px-5 hover-bg transition-colors">
-                                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                                    <span class="font-bold text-accent text-sm sm:text-base">偏執狂機器</span>
-                                    <span class="text-xs font-serif italic text-muted">machine paranoïaque / paranoiac machine</span>
-                                </div>
-                                <p class="text-sm text-secondary mt-1 leading-relaxed">無器官身體排斥慾望機器的迫害性運動。</p>
-                            </div>
-
-                            <div class="p-4 sm:px-5 hover-bg transition-colors">
-                                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                                    <span class="font-bold text-accent text-sm sm:text-base">奇蹟機器</span>
-                                    <span class="text-xs font-serif italic text-muted">machine miraculante / miraculating machine</span>
-                                </div>
-                                <p class="text-sm text-secondary mt-1 leading-relaxed">無器官身體吸引並佔有慾望機器，使生產看似由其自身奇蹟般湧現。</p>
-                            </div>
-
-                            <div class="p-4 sm:px-5 hover-bg transition-colors">
-                                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                                    <span class="font-bold text-accent text-sm sm:text-base">析取綜合</span>
-                                    <span class="text-xs font-serif italic text-muted">synthèse disjonctive / disjunctive synthesis</span>
-                                </div>
-                                <p class="text-sm text-secondary mt-1 leading-relaxed">「或者……或者……」（<em>soit... soit...</em>）的登錄綜合，分為排他性（限制性）與包容性（肯定的）兩種使用。</p>
-                            </div>
-
-                            <div class="p-4 sm:px-5 hover-bg transition-colors">
-                                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                                    <span class="font-bold text-accent text-sm sm:text-base">登錄表面</span>
-                                    <span class="text-xs font-serif italic text-muted">surface d'enregistrement / recording surface</span>
-                                </div>
-                                <p class="text-sm text-secondary mt-1 leading-relaxed">資本或無器官身體作為刻寫、分配與編碼的準原因表面。</p>
-                            </div>
-
-                            <div class="p-4 sm:px-5 hover-bg transition-colors">
-                                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                                    <span class="font-bold text-accent text-sm sm:text-base">史瑞伯法官</span>
-                                    <span class="text-xs font-serif italic text-muted">Président Schreber</span>
-                                </div>
-                                <p class="text-sm text-secondary mt-1 leading-relaxed">佛洛伊德經典偏執狂個案，其體驗展現了排斥與吸引的雙重機器運動。</p>
-                            </div>
-
-                        </div>
-                    </section>
 
                     <!-- 第二節正文 -->
                     <div class="reading-content text-primary">
@@ -423,14 +395,50 @@
     </div>
 
     <script>
-        // 1. 可收合的本節核心術語表
-        let glossaryOpen = true;
-        function toggleGlossary() {
-            glossaryOpen = !glossaryOpen;
-            document.getElementById('glossary-panel').classList.toggle('hidden', !glossaryOpen);
-            document.getElementById('glossary-chevron').classList.toggle('chevron-open', glossaryOpen);
-            document.getElementById('glossary-toggle').setAttribute('aria-expanded', String(glossaryOpen));
+        // 1. 核心術語與專名對照表資料
+        const glossaryData = [
+            { fr: "machine paranoïaque", en: "paranoiac machine", zhCN: "偏执狂机器", zhTW: "偏執狂機器", note: "無器官身體排斥慾望機器的迫害性運動。" },
+            { fr: "machine miraculante", en: "miraculating machine", zhCN: "奇迹机器／奇迹化机器", zhTW: "奇蹟機器", note: "無器官身體吸引並佔有慾望機器，使生產看似由其自身奇蹟般湧現。" },
+            { fr: "synthèse disjonctive", en: "disjunctive synthesis", zhCN: "析取综合", zhTW: "析取綜合", note: "「或者……或者……」（<em>soit... soit...</em>）的登錄綜合，分為排他性（限制性）與包容性（肯定的）兩種使用。" },
+            { fr: "surface d'enregistrement", en: "recording surface", zhCN: "记录表面／登记表面", zhTW: "登錄表面", note: "資本或無器官身體作為刻寫、分配與編碼的準原因表面。" }
+        ];
+
+        // 渲染術語表
+        function renderGlossary(filterText = '') {
+            const tbody = document.getElementById('glossary-tbody');
+            const emptyState = document.getElementById('glossary-empty');
+            const query = filterText.trim().toLowerCase();
+
+            const filtered = glossaryData.filter(item =>
+                item.fr.toLowerCase().includes(query) ||
+                item.en.toLowerCase().includes(query) ||
+                item.zhCN.toLowerCase().includes(query) ||
+                item.zhTW.toLowerCase().includes(query) ||
+                item.note.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tbody.innerHTML = filtered.map(item => `
+                <tr class="hover-bg transition-colors">
+                    <td class="py-3 px-4 font-serif italic text-primary whitespace-nowrap">${item.fr}</td>
+                    <td class="py-3 px-4 text-secondary whitespace-nowrap">${item.en}</td>
+                    <td class="py-3 px-4 text-muted whitespace-nowrap">${item.zhCN}</td>
+                    <td class="py-3 px-4 font-semibold text-accent whitespace-nowrap">${item.zhTW}</td>
+                    <td class="py-3 px-4 text-secondary leading-relaxed">${item.note}</td>
+                </tr>
+            `).join('');
         }
+
+        // 綁定術語即時搜尋
+        document.getElementById('glossary-search').addEventListener('input', (e) => {
+            renderGlossary(e.target.value);
+        });
 
         // 2. 主題切換與 localStorage 記憶
         function setTheme(theme) {
@@ -545,6 +553,7 @@
 
         // 初始化載入記憶的設定
         window.addEventListener('DOMContentLoaded', () => {
+            renderGlossary();
             let savedTheme = 'light';
             let savedSize = 'normal';
             try {
