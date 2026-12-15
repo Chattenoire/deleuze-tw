@@ -34,7 +34,7 @@ deleuze-tw/
 
 ## 新增一節
 
-1. 把新的 HTML 檔（例如 `ch1_sec2.html`）上傳到那本書的資料夾 `works/anti-oedipus/`。
+1. 複製一份既有的節（例如 `ch1_sec2.html`）當範本，改掉正文、標題、側邊欄的目前位置，以及 `glossaryData` 裡的術語（每節只放本節新出現的術語）。版面、可收合的術語表和主題設定就會和其他節一致。存成新檔名（例如 `ch1_sec3.html`），上傳到那本書的資料夾 `works/anti-oedipus/`。
 2. 打開同資料夾的 `index.html`，把該節從「待補完」的 `<span class="toc-item">` 改成連結 `<a class="toc-item" href="ch1_sec2.html">`（檔案裡有註解示範）。
 
 ## 新增一本書

@@ -117,6 +117,11 @@
             text-indent: 2em;
         }
 
+        /* 術語表展開／收合箭頭 */
+        .chevron-open {
+            transform: rotate(180deg);
+        }
+
         /* 閱讀進度條 */
         #reading-progress {
             background-color: var(--progress-bg);
@@ -288,13 +293,21 @@
 
                 <!-- 核心術語對照表區塊 -->
                 <section id="glossary" class="mb-16 scroll-mt-20">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-theme">
+                    <!-- 標題列：點一下可展開／收合術語表 -->
+                    <div onclick="toggleGlossary()" class="flex items-end justify-between gap-4 mb-6 pb-4 border-b border-theme cursor-pointer select-none">
                         <div>
                             <span class="text-xs font-semibold tracking-widest uppercase text-accent">Terminology</span>
                             <h2 class="text-2xl sm:text-3xl font-bold text-primary mt-1">核心術語與專名對照表</h2>
                             <p class="text-sm text-secondary mt-1">本節新出現的術語，對齊法文原文、英文譯詞、簡中常見譯法與台灣繁中哲學／精神分析學界慣用詞彙。</p>
                         </div>
+                        <button id="glossary-toggle" type="button" aria-expanded="true" aria-controls="glossary-panel" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sidebar border border-theme text-xs font-medium text-secondary hover-bg transition-colors shrink-0">
+                            <span id="glossary-toggle-label">收合</span>
+                            <svg id="glossary-chevron" class="w-4 h-4 transition-transform duration-200 chevron-open" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
                     </div>
+
+                    <!-- 可收合的內容：搜尋框＋表格 -->
+                    <div id="glossary-panel">
 
                     <!-- 即時搜尋框 -->
                     <div class="relative mb-5">
@@ -323,6 +336,8 @@
                         <div id="glossary-empty" class="hidden py-8 text-center text-sm text-muted">
                             找不到符合關鍵字的術語。
                         </div>
+                    </div>
+
                     </div>
                 </section>
 
@@ -438,6 +453,23 @@
         // 綁定術語即時搜尋
         document.getElementById('glossary-search').addEventListener('input', (e) => {
             renderGlossary(e.target.value);
+        });
+
+        // 術語表展開／收合
+        let glossaryOpen = true;
+        function setGlossaryOpen(open) {
+            glossaryOpen = open;
+            document.getElementById('glossary-panel').classList.toggle('hidden', !open);
+            document.getElementById('glossary-chevron').classList.toggle('chevron-open', open);
+            document.getElementById('glossary-toggle').setAttribute('aria-expanded', String(open));
+            document.getElementById('glossary-toggle-label').textContent = open ? '收合' : '展開';
+        }
+        function toggleGlossary() {
+            setGlossaryOpen(!glossaryOpen);
+        }
+        // 從側邊欄或頁尾連到術語表時，自動展開
+        document.querySelectorAll('a[href="#glossary"]').forEach(link => {
+            link.addEventListener('click', () => setGlossaryOpen(true));
         });
 
         // 2. 主題切換與 localStorage 記憶
