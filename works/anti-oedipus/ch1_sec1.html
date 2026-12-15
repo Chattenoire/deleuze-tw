@@ -192,10 +192,10 @@
                             </a>
                         </li>
                         <li>
-                            <button onclick="showComingSoon('2. 無器官身體 (Le corps sans organes)')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-secondary hover-bg transition-colors text-left">
+                            <a href="ch1_sec2.html" class="nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-primary hover-bg transition-colors">
                                 <span>2. 無器官身體</span>
-                                <span class="text-[11px] text-muted">待補完</span>
-                            </button>
+                                <span class="text-[11px] px-1.5 py-0.5 rounded bg-card border border-theme text-secondary">完整</span>
+                            </a>
                         </li>
                         <li>
                             <button onclick="showComingSoon('3. 主體與消費 (Le sujet et la jouissance)')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-secondary hover-bg transition-colors text-left">
@@ -344,9 +344,9 @@
                     <!-- 下一節預告按鈕 -->
                     <div class="mt-12 pt-8 border-t border-theme flex flex-col sm:flex-row items-center justify-between gap-4">
                         <a href="#glossary" class="text-sm text-secondary hover:text-accent transition-colors">← 返回核心術語對照表</a>
-                        <button onclick="showComingSoon('2. 無器官身體 (Le corps sans organes)')" class="px-5 py-2.5 rounded-xl bg-sidebar border border-theme text-sm font-medium text-primary hover-bg transition-colors">
-                            下一節：2. 無器官身體（待補完） →
-                        </button>
+                        <a href="ch1_sec2.html" class="px-5 py-2.5 rounded-xl bg-sidebar border border-theme text-sm font-medium text-primary hover-bg transition-colors">
+                            下一節：2. 無器官身體 →
+                        </a>
                     </div>
                 </article>
             </main>
@@ -503,7 +503,7 @@
         }
 
         function showComingSoon(sectionName) {
-            showToast(`「${sectionName}」尚未收錄。未來翻譯完成後，可直接於 index.html 新增對應章節區塊！`);
+            showToast(`「${sectionName}」尚未收錄。`);
         }
 
         // 6. 頂部閱讀進度條
